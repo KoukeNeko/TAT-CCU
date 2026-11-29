@@ -100,14 +100,14 @@ class _TodayScreenState extends State<TodayScreen> {
         desktopUi(context) &&
         foldOf(context) == null &&
         MediaQuery.sizeOf(context).width >= splitLayout;
-    Widget demoAttendanceButton() => FilledButton.tonalIcon(
+    Widget attendanceButton() => FilledButton.tonalIcon(
       onPressed: () => scanAttendance(context),
       icon: const Icon(Icons.qr_code_scanner),
-      label: Text(l10n.demoAttendance),
+      label: Text(demo ? l10n.demoAttendance : l10n.takeAttendance),
     );
     return Scaffold(
       appBar: desk
-          ? topBar(l10n.navToday, actions: [if (demo) demoAttendanceButton()])
+          ? topBar(l10n.navToday, actions: [attendanceButton()])
           : null,
       // Edge to edge: the list itself pads past the status bar.
       body: Loader<_Today>.watch(
@@ -175,6 +175,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   detail: l10n.startsAt(clock(next.session.start)),
                   minutes: next.session.start - minute,
                   later: true,
+                  onAttendance: () => scanAttendance(context),
                   cover: cover,
                 )
               : upcoming != null
@@ -225,10 +226,10 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            if (demo && current == null) ...[
+            if (hero == null) ...[
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: demoAttendanceButton(),
+                child: attendanceButton(),
               ),
               const SizedBox(height: Space.s),
             ],
@@ -318,9 +319,9 @@ class _TodayScreenState extends State<TodayScreen> {
                           ),
                         ),
                   ),
-                  if (demo && current == null) ...[
+                  if (current == null && next == null) ...[
                     const SizedBox(height: Space.s),
-                    demoAttendanceButton(),
+                    attendanceButton(),
                   ],
                   const SizedBox(height: Space.s),
                   Row(
