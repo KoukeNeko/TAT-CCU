@@ -3040,6 +3040,36 @@ abstract class AppLocalizations {
   /// **'點名'**
   String get takeAttendance;
 
+  /// No description provided for @demoAttendance.
+  ///
+  /// In zh, this message translates to:
+  /// **'QR Code 點名示範'**
+  String get demoAttendance;
+
+  /// No description provided for @demoAttendanceCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'示範 QR Code'**
+  String get demoAttendanceCode;
+
+  /// No description provided for @demoAttendanceScan.
+  ///
+  /// In zh, this message translates to:
+  /// **'模擬掃描'**
+  String get demoAttendanceScan;
+
+  /// No description provided for @demoAttendanceConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'已掃描示範 QR Code。送出後會模擬登記出席。'**
+  String get demoAttendanceConfirm;
+
+  /// No description provided for @demoAttendanceSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'示範點名成功'**
+  String get demoAttendanceSuccess;
+
   /// No description provided for @notAttendanceCode.
   ///
   /// In zh, this message translates to:

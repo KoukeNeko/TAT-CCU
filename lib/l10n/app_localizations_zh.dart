@@ -1688,6 +1688,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get takeAttendance => '點名';
 
   @override
+  String get demoAttendance => 'QR Code 點名示範';
+
+  @override
+  String get demoAttendanceCode => '示範 QR Code';
+
+  @override
+  String get demoAttendanceScan => '模擬掃描';
+
+  @override
+  String get demoAttendanceConfirm => '已掃描示範 QR Code。送出後會模擬登記出席。';
+
+  @override
+  String get demoAttendanceSuccess => '示範點名成功';
+
+  @override
   String get notAttendanceCode => '不是點名的 QR Code';
 
   @override

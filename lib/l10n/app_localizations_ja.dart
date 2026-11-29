@@ -1677,6 +1677,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get takeAttendance => '出席登録';
 
   @override
+  String get demoAttendance => 'QR コード出席登録デモ';
+
+  @override
+  String get demoAttendanceCode => 'サンプル QR コード';
+
+  @override
+  String get demoAttendanceScan => '読み取りを体験';
+
+  @override
+  String get demoAttendanceConfirm => 'サンプル QR コードを読み取りました。送信すると出席登録を体験できます。';
+
+  @override
+  String get demoAttendanceSuccess => 'デモの出席登録が完了しました';
+
+  @override
   String get notAttendanceCode => '出席用の QR コードではありません';
 
   @override

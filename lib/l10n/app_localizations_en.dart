@@ -1790,6 +1790,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get takeAttendance => 'Attendance';
 
   @override
+  String get demoAttendance => 'QR attendance demo';
+
+  @override
+  String get demoAttendanceCode => 'Sample QR code';
+
+  @override
+  String get demoAttendanceScan => 'Simulate scan';
+
+  @override
+  String get demoAttendanceConfirm =>
+      'Sample QR code scanned. Submit to simulate marking yourself present.';
+
+  @override
+  String get demoAttendanceSuccess => 'Demo attendance submitted';
+
+  @override
   String get notAttendanceCode => 'Not an attendance QR code';
 
   @override

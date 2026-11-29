@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../data/repositories/ecourse_auth_repository.dart';
 import '../../data/repositories/ecourse_repository.dart';
 import '../../domain/models/course.dart';
 import '../../domain/models/timetable.dart';
@@ -92,13 +93,22 @@ class _TodayScreenState extends State<TodayScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = context.read<EcourseRepository>();
+    final demo = context.select((EcourseAuthRepository auth) => auth.isDemo);
+    final l10n = context.l10n;
     final now = clk.clock.now();
     final desk =
         desktopUi(context) &&
         foldOf(context) == null &&
         MediaQuery.sizeOf(context).width >= splitLayout;
+    Widget demoAttendanceButton() => FilledButton.tonalIcon(
+      onPressed: () => scanAttendance(context),
+      icon: const Icon(Icons.qr_code_scanner),
+      label: Text(l10n.demoAttendance),
+    );
     return Scaffold(
-      appBar: desk ? topBar(context.l10n.navToday) : null,
+      appBar: desk
+          ? topBar(l10n.navToday, actions: [if (demo) demoAttendanceButton()])
+          : null,
       // Edge to edge: the list itself pads past the status bar.
       body: Loader<_Today>.watch(
         watch: () => repo.watch(_load),
@@ -121,7 +131,6 @@ class _TodayScreenState extends State<TodayScreen> {
           final theme = Theme.of(context);
           final tones = context.tones;
           final n = remaining.length;
-          final l10n = context.l10n;
           final headline = slots.isEmpty
               ? l10n.todayNoClasses
               : n == 0
@@ -216,6 +225,13 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
             const SizedBox(height: 16),
+            if (demo && current == null) ...[
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: demoAttendanceButton(),
+              ),
+              const SizedBox(height: Space.s),
+            ],
             ?heroCard(),
           ];
           final lead = [
@@ -302,6 +318,10 @@ class _TodayScreenState extends State<TodayScreen> {
                           ),
                         ),
                   ),
+                  if (demo && current == null) ...[
+                    const SizedBox(height: Space.s),
+                    demoAttendanceButton(),
+                  ],
                   const SizedBox(height: Space.s),
                   Row(
                     children: [

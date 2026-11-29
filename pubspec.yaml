@@ -49,6 +49,7 @@ flutter:
     - assets/bus_timetable.txt
     - assets/logo.png
     - assets/demo/certificate.pdf
+    - assets/demo/attendance_qr.png
 
   # LINE Seed (SIL OFL 1.1; licenses in assets/fonts). Thin is left out to
   # keep the app smaller; w900 falls back to ExtraBold.

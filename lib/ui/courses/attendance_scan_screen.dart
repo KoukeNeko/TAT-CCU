@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:provider/provider.dart';
 
+import '../../data/repositories/ecourse_auth_repository.dart';
 import '../../data/services/ecourse_web.dart';
 import '../../l10n/l10n.dart';
 import '../core/campus_web_screen.dart';
+import '../core/glass_dialog.dart';
 import '../core/theme.dart';
+import '../core/widgets.dart';
 
 /// The attendance plugin's QR holds `attendance.php?qrpass=…&sessid=…`; only
 /// that page on eCourse2 is opened, so a scanned code cannot send the
@@ -18,11 +22,90 @@ bool isAttendanceLink(Uri uri) =>
 /// Scans the classroom's attendance QR, then shows eCourse2's own form in the
 /// signed-in campus WebView, where the student checks it and submits.
 Future<void> scanAttendance(BuildContext context) async {
+  if (context.read<EcourseAuthRepository>().isDemo) {
+    await _demoAttendance(context);
+    return;
+  }
   final url = await Navigator.of(context, rootNavigator: true).push<String>(
     MaterialPageRoute(builder: (_) => const AttendanceScanScreen()),
   );
   if (url != null && context.mounted) {
     await openCampusPage(context, url, context.l10n.takeAttendance);
+  }
+}
+
+Future<void> _demoAttendance(BuildContext context) async {
+  final scanned = await Navigator.of(context, rootNavigator: true).push<bool>(
+    MaterialPageRoute(builder: (_) => const _DemoAttendanceScanScreen()),
+  );
+  if (scanned != true || !context.mounted) return;
+
+  final submitted = await showGlassDialog<bool>(
+    context: context,
+    builder: (context) {
+      final l10n = context.l10n;
+      return GlassDialog(
+        title: l10n.demoAttendance,
+        content: Text(l10n.demoAttendanceConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.submit),
+          ),
+        ],
+      );
+    },
+  );
+  if (submitted == true && context.mounted) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(context.l10n.demoAttendanceSuccess)),
+      );
+  }
+}
+
+class _DemoAttendanceScanScreen extends StatelessWidget {
+  const _DemoAttendanceScanScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: subBar(context, l10n.demoAttendance),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(Space.l),
+          children: [
+            Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(Corners.card),
+                child: Image.asset(
+                  'assets/demo/attendance_qr.png',
+                  width: 240,
+                  height: 240,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.none,
+                  semanticLabel: l10n.demoAttendanceCode,
+                ),
+              ),
+            ),
+            const SizedBox(height: Space.l),
+            Center(
+              child: FilledButton.icon(
+                onPressed: () => Navigator.of(context).pop(true),
+                icon: const Icon(Icons.qr_code_scanner),
+                label: Text(l10n.demoAttendanceScan),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
